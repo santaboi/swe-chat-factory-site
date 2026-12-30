@@ -1,4 +1,6 @@
 'use strict';
+// Mouse positions are in screen pixels; CSS positions are scaled by the wide-screen zoom.
+function pageZoom() { return parseFloat(getComputedStyle(document.documentElement).zoom) || 1; }
 const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const LABEL = { mid_swe_pragmatic: 'Pragmatic mid-level SWE', newbie_cs_student: 'CS student (newbie)', intern_first_internship: 'First-time intern',
@@ -54,7 +56,7 @@ function spark(run, maxTurns) {
   pts.forEach(p => {
     add('circle', { cx: p[0], cy: y(p[1]), r: 3, fill: '#7950f2' });
     const hit = add('circle', { cx: p[0], cy: y(p[1]), r: 9, fill: 'transparent' });
-    hit.addEventListener('mousemove', e => { const t = $('#tip'); t.hidden = false; t.textContent = `turn ${p[2]}: ${p[1].toFixed(2)}`; t.style.left = e.clientX + 12 + 'px'; t.style.top = e.clientY - 28 + 'px'; });
+    hit.addEventListener('mousemove', e => { const t = $('#tip'); t.hidden = false; t.textContent = `turn ${p[2]}: ${p[1].toFixed(2)}`; const z = pageZoom(); t.style.left = e.clientX / z + 12 + 'px'; t.style.top = e.clientY / z - 28 + 'px'; });
     hit.addEventListener('mouseleave', () => $('#tip').hidden = true);
   });
   return svg;
@@ -428,8 +430,9 @@ function goals() {
       if (!more.hidden || !matchMedia('(hover: hover)').matches) return;
       tip.textContent = tl;
       tip.hidden = false;
-      tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 12) + 'px';
-      tip.style.top = (e.clientY + 18 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 12 : e.clientY + 18) + 'px';
+      const z = pageZoom(), x = e.clientX / z, y = e.clientY / z;
+      tip.style.left = Math.min(x + 14, innerWidth / z - tip.offsetWidth - 12) + 'px';
+      tip.style.top = (y + 18 + tip.offsetHeight > innerHeight / z ? y - tip.offsetHeight - 12 : y + 18) + 'px';
     };
     b.onmouseleave = () => { $('#gtip').hidden = true; };
     li.append(b, more);
