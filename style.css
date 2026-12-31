@@ -359,3 +359,7 @@ header .pitch{font-size:clamp(16px,1.6vw,18px);line-height:1.45;font-weight:600;
   .cmp td a{white-space:normal}
   .stats>div:last-child:nth-child(odd){grid-column:1/-1}
 }
+
+/* author links */
+.authors a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(128,128,128,.5)}
+.authors a:hover{text-decoration-color:currentColor}
