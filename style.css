@@ -256,12 +256,12 @@ header .pitch{font-size:clamp(16px,1.6vw,18px);line-height:1.45;font-weight:600;
 #effplot .front{fill:none;stroke:currentColor;stroke-width:1.5;stroke-dasharray:5 4;opacity:.45}
 #effplot .name{font-size:11.5px;fill:currentColor;opacity:.75;pointer-events:none}
 #effplot .name.on{font-weight:700;opacity:1}
-#effplot .halo{fill:var(--bg,#fff)}
+#effplot .halo{fill:#fff;stroke:#c9ccd4;stroke-width:1}
 #effplot .lead{stroke:currentColor;opacity:.4}
 #effplot .dot{fill:currentColor;opacity:.6}
 #effplot .pt{cursor:pointer}
 #effplot .pt:hover .halo,#effplot .pt:focus .halo{stroke:currentColor;stroke-width:1.5}
-[data-theme=dark] .mono{filter:invert(1)}
+/* model logos always sit on white, so the black ones (OpenAI, Kimi, Z.ai) stay visible in both themes */
 #efftip{position:absolute;z-index:5;background:var(--ink);color:var(--card);font-size:12.5px;line-height:1.5;padding:8px 11px;pointer-events:none;white-space:nowrap}
 #efftip[hidden]{display:none}
 #efftip .mn{font-weight:700}

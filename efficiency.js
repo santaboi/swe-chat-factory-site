@@ -41,7 +41,7 @@
       if (Math.hypot(p.x - p.x0, p.y - p.y0) > 3) g.append(node('line', { x1: p.x0, y1: p.y0, x2: p.x, y2: p.y, class: 'lead' }), node('circle', { cx: p.x0, cy: p.y0, r: 2, class: 'dot' }));
       const icon = modelIcon(name);
       g.append(node('circle', { cx: p.x, cy: p.y, r: S / 2 + 3, class: 'halo' }),
-        node('image', { href: icon.getAttribute('src'), x: p.x - S / 2, y: p.y - S / 2, width: S, height: S, class: icon.className }));
+        node('image', { href: icon.getAttribute('src'), x: p.x - S / 2 + 1, y: p.y - S / 2 + 1, width: S - 2, height: S - 2, class: icon.className }));
       const show = () => {
         tip.replaceChildren(modelName(name), ...[`${p.d[3]} satisfaction gain per turn`, `${p.d[1]} turns on average`, `${p.d[2]}K coding-agent tokens per run`, `${p.d[4]} simulator models, ${p.d[5]} tasks`].map(t => { const e = document.createElement('div'); e.textContent = t; return e; }));
         tip.hidden = false;
